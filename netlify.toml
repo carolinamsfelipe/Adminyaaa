@@ -5,3 +5,10 @@
   from = "/app/*"
   to = "/panel/:splat"
   status = 301
+
+# Documentos internos: nunca se sirven en el sitio público
+[[redirects]]
+  from = "/docs/*"
+  to = "/index.html"
+  status = 404
+  force = true

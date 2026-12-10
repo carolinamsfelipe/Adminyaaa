@@ -43,7 +43,7 @@ function ayBuildSeed() {
       rubro: 'Distribución mayorista de almacén',
       contacto: 'Máximo Fernández',
       email: 'maximo@distribuidoramaximo.com.ar',
-      telefono: '11 4455-2210',
+      telefono: '11 0000-0000',
       desde: '2023-03-01',
       responsable: 'Joaquín Ibáñez',
       plan: 'Gestión integral',

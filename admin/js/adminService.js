@@ -321,7 +321,7 @@ function ensureRichOrders() {
         id: 'MY-1042',
         userId: 'usr_demo_1',
         createdAt: new Date().toISOString(), // Hoy
-        customer: { firstName: 'Martín', lastName: 'Gómez', phone: '11 5566-7788', email: 'martin.gomez@gmail.com' },
+        customer: { firstName: 'Martín', lastName: 'Gómez', phone: '11 0000-0000', email: 'martin.gomez@gmail.com' },
         items: [
           { id: `prod_${p1.id}`, type: 'product', productId: p1.id, name: p1.name, unit: p1.unit, price: p1.price, cost: p1.cost, quantity: 4 },
           { id: `prod_${p2.id}`, type: 'product', productId: p2.id, name: p2.name, unit: p2.unit, price: p2.price, cost: p2.cost, quantity: 6 }
@@ -336,7 +336,7 @@ function ensureRichOrders() {
         id: 'MY-1043',
         userId: 'usr_demo_2',
         createdAt: new Date(Date.now() - 1 * 86400000).toISOString(), // Ayer
-        customer: { firstName: 'Valeria', lastName: 'Suárez', phone: '11 3344-5566', email: 'valeria.suarez@hotmail.com' },
+        customer: { firstName: 'Valeria', lastName: 'Suárez', phone: '11 0000-0000', email: 'valeria.suarez@hotmail.com' },
         items: [
           { id: `prod_${p3.id}`, type: 'product', productId: p3.id, name: p3.name, unit: p3.unit, price: p3.price, cost: p3.cost, quantity: 8 },
           { id: `prod_${p4.id}`, type: 'product', productId: p4.id, name: p4.name, unit: p4.unit, price: p4.price, cost: p4.cost, quantity: 3 }

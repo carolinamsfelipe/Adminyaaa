@@ -56,8 +56,8 @@ export const DEMO_USERS = [
   {
     id:                 'u_ralukita',
     nombre:             'Carolina Felipe (Ralukita)',
-    email:              'ralukita101@gmail.com',
-    password:           'ralukita2026!',
+    email:              'duena@ejemplo.com',
+    password:           'CLAVE-REMOVIDA',
     role:               'admin',
     iniciales:          'CF',
     avatar_color:       'emerald',
@@ -258,7 +258,7 @@ export const Auth = {
 
   isOwner() {
     const u = Auth.currentUser()
-    return u?.role === ROLES.ADMIN && (u.is_owner === true || u.email === 'ralukita101@gmail.com')
+    return u?.role === ROLES.ADMIN && (u.is_owner === true || u.email === 'duena@ejemplo.com')
   },
 
   currentUser() {
