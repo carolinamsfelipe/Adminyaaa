@@ -832,7 +832,7 @@ function _initWholesaleSeed() {
     {
       id: 'PED-1041',
       customer_name: 'Hugo Robles (Parrilla Los Robles)',
-      customer_phone: '11 5566-7788',
+      customer_phone: '11 0000-0000',
       cliente_id: 'c2',
       delivery_type: 'domicilio',
       delivery_zone: 'Ituzaingó / Castelar',
@@ -849,7 +849,7 @@ function _initWholesaleSeed() {
     {
       id: 'PED-1042',
       customer_name: 'Distribuidora Máximo',
-      customer_phone: '11 4455-2210',
+      customer_phone: '11 0000-0000',
       cliente_id: 'c4',
       delivery_type: 'retiro',
       delivery_zone: 'Depósito Ramos Mejía',
@@ -1113,9 +1113,9 @@ function _initVaultSeed() {
       cliente_id: 'c2',
       cliente_nombre: 'Parrilla Los Robles',
       categoria: 'ARCA / AFIP',
-      identificador: 'CUIT 30-71458920-4',
+      identificador: 'CUIT 30-00000000-0',
       secreto_cifrado: 'U2FsdGVkX19q8a9mZ0GkL4m...', // Simulado AES en demo
-      clave_plana_demo: 'RoblesAfip$2026',
+      clave_plana_demo: 'CLAVE-REMOVIDA',
       nivel_seguridad: 'Clave Fiscal Nivel 3',
       notas: 'Incluye delegación de Facturación Electrónica al contador.',
       ultimo_acceso: today()
@@ -1127,7 +1127,7 @@ function _initVaultSeed() {
       categoria: 'Homebanking / Banco',
       identificador: 'Banco Galicia (Operador)',
       secreto_cifrado: 'U2FsdGVkX1+v52aWk...',
-      clave_plana_demo: 'GaliciaParrilla#99',
+      clave_plana_demo: 'CLAVE-REMOVIDA',
       nivel_seguridad: 'Solo consultas y pagos de haberes',
       notas: 'Usuario de consulta bancaria para conciliación.',
       ultimo_acceso: today()
@@ -1137,9 +1137,9 @@ function _initVaultSeed() {
       cliente_id: 'c4',
       cliente_nombre: 'Distribuidora Máximo',
       categoria: 'ARCA / AFIP',
-      identificador: 'CUIT 30-68940123-2',
+      identificador: 'CUIT 30-00000000-0',
       secreto_cifrado: 'U2FsdGVkX18mN42a...',
-      clave_plana_demo: 'MaximoDist2026*',
+      clave_plana_demo: 'CLAVE-REMOVIDA',
       nivel_seguridad: 'Clave Fiscal Nivel 3',
       notas: 'Administración de CAEA y Remito Electrónico Cárnico/Almacén.',
       ultimo_acceso: today()
@@ -1151,7 +1151,7 @@ function _initVaultSeed() {
       categoria: 'Software Punto de Venta',
       identificador: 'Tango Gestión / Servidor Local',
       secreto_cifrado: 'U2FsdGVkX19tY29...',
-      clave_plana_demo: 'AdminTango#2026!',
+      clave_plana_demo: 'CLAVE-REMOVIDA',
       nivel_seguridad: 'Admin BackOffice',
       notas: 'Conexión VPN y base SQL de depósito.',
       ultimo_acceso: today()
@@ -1159,8 +1159,8 @@ function _initVaultSeed() {
   ]
 
   const auditLog = [
-    { id: 'aud_1', fecha: today(), usuario: 'ralukita101@gmail.com', accion: 'Consulta de clave ARCA (Parrilla Los Robles)' },
-    { id: 'aud_2', fecha: today(), usuario: 'ralukita101@gmail.com', accion: 'Creación de bóveda de seguridad inicial' }
+    { id: 'aud_1', fecha: today(), usuario: 'duena@ejemplo.com', accion: 'Consulta de clave ARCA (Parrilla Los Robles)' },
+    { id: 'aud_2', fecha: today(), usuario: 'duena@ejemplo.com', accion: 'Creación de bóveda de seguridad inicial' }
   ]
 
   localStorage.setItem(VAULT_KEY, JSON.stringify({ credentials: seedVault, audit: auditLog }))
@@ -1183,7 +1183,7 @@ export const BovedaAPI = {
       return []
     }
   },
-  saveCredential(credData, usuarioEmail = 'ralukita101@gmail.com') {
+  saveCredential(credData, usuarioEmail = 'duena@ejemplo.com') {
     const raw = JSON.parse(localStorage.getItem(VAULT_KEY) || '{"credentials":[],"audit":[]}')
     const nuevo = {
       id: 'vlt_' + uid(),
@@ -1200,7 +1200,7 @@ export const BovedaAPI = {
     localStorage.setItem(VAULT_KEY, JSON.stringify(raw))
     return nuevo
   },
-  revealCredential(id, usuarioEmail = 'ralukita101@gmail.com') {
+  revealCredential(id, usuarioEmail = 'duena@ejemplo.com') {
     const raw = JSON.parse(localStorage.getItem(VAULT_KEY) || '{"credentials":[],"audit":[]}')
     const item = raw.credentials.find(c => c.id === id)
     if (item) {
@@ -1216,7 +1216,7 @@ export const BovedaAPI = {
     }
     return null
   },
-  deleteCredential(id, usuarioEmail = 'ralukita101@gmail.com') {
+  deleteCredential(id, usuarioEmail = 'duena@ejemplo.com') {
     const raw = JSON.parse(localStorage.getItem(VAULT_KEY) || '{"credentials":[],"audit":[]}')
     const idx = raw.credentials.findIndex(c => c.id === id)
     if (idx !== -1) {

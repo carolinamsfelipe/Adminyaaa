@@ -181,7 +181,7 @@ export function renderBoveda(container, params = {}) {
         }
 
         // Solicitar confirmación rápida
-        const clave = BovedaAPI.revealCredential(id, Auth.currentUser()?.email || 'ralukita101@gmail.com')
+        const clave = BovedaAPI.revealCredential(id, Auth.currentUser()?.email || 'duena@ejemplo.com')
         revealedMap[id] = clave
         toast('Clave revelada temporalmente. Se audita en el log.', 'info')
         render()
@@ -200,7 +200,7 @@ export function renderBoveda(container, params = {}) {
     container.querySelectorAll('.btn-copy-vlt').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const id = e.currentTarget.getAttribute('data-copy-id')
-        const clave = BovedaAPI.revealCredential(id, Auth.currentUser()?.email || 'ralukita101@gmail.com')
+        const clave = BovedaAPI.revealCredential(id, Auth.currentUser()?.email || 'duena@ejemplo.com')
         navigator.clipboard.writeText(clave).then(() => {
           toast('Clave copiada al portapapeles de manera segura.', 'success')
         })
@@ -217,7 +217,7 @@ export function renderBoveda(container, params = {}) {
           confirmText: 'Sí, Eliminar'
         }).then(ok => {
           if (ok) {
-            BovedaAPI.deleteCredential(id, Auth.currentUser()?.email || 'ralukita101@gmail.com')
+            BovedaAPI.deleteCredential(id, Auth.currentUser()?.email || 'duena@ejemplo.com')
             credentials = BovedaAPI.getAll()
             auditLog = BovedaAPI.getAuditLog()
             toast('Credencial eliminada.', 'info')
@@ -270,7 +270,7 @@ function _abrirModalNuevaCredencial(onDone) {
         </div>
         <div>
           <label class="block font-medium text-slate-700 mb-1">Usuario / CUIT / Identificador *</label>
-          <input type="text" id="cred-identificador" required placeholder="Ej: CUIT 30-71458920-4" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono">
+          <input type="text" id="cred-identificador" required placeholder="Ej: CUIT 30-00000000-0" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono">
         </div>
       </div>
       <div>
@@ -311,7 +311,7 @@ function _abrirModalNuevaCredencial(onDone) {
         clave_plana_demo: clavePlana,
         nivel_seguridad: 'Cifrado AES-256 Activo',
         notas
-      }, Auth.currentUser()?.email || 'ralukita101@gmail.com')
+      }, Auth.currentUser()?.email || 'duena@ejemplo.com')
 
       toast('Credencial cifrada y custodiada en la bóveda.', 'success')
       if (onDone) onDone()
@@ -335,7 +335,7 @@ function _abrirModalDocumentoRalukita(credentials) {
         <div>Ubicación: docs/BOVEDA_CONFIDENCIAL_RALUKITA.html</div>
         <div>Ubicación Markdown: docs/BOVEDA_CONFIDENCIAL_RALUKITA.md</div>
         <div>Total de empresas custodiadas: ${credentials.length}</div>
-        <div>Protocolo: Cifrado en reposo para cuenta ralukita101@gmail.com</div>
+        <div>Protocolo: Cifrado en reposo para cuenta duena@ejemplo.com</div>
       </div>
 
       <div class="flex items-center justify-between pt-2">
