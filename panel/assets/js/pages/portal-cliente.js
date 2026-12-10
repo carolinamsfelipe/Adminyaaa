@@ -417,7 +417,7 @@ function _abrirModalPedidoCliente(clienteId, cliente, onDone) {
 
       MayoristaAPI.createOrder({
         customer_name: cliente.nombre_comercial,
-        customer_phone: cliente.whatsapp || '11 5566-7788',
+        customer_phone: cliente.whatsapp || '11 0000-0000',
         cliente_id: clienteId,
         delivery_type: entrega,
         items: [{ name: items, quantity: 1, subtotal: 35000 }],
